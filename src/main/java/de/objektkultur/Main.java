@@ -1,9 +1,19 @@
 package de.objektkultur;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * for testing purposes only
+ */
 public class Main {
     public static void main(String[] args) {
-        System.out.println(Calculator.addFromFile());
+
+        try {
+            RefundService rs = new RefundService(OrderStore.withSampleData());
+            System.out.println(rs.processRefund("O-1001", "DEFECT"));
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }
