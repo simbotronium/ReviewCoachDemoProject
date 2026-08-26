@@ -1,9 +1,24 @@
 package de.objektkultur;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * for testing purposes only
+ */
 public class Main {
     public static void main(String[] args) {
-        System.out.println(Calculator.addFromFile());
+
+        try {
+            CheckoutService cs = new CheckoutService(ProductCatalog.withSampleData());
+            Customer customer = new Customer("simon", "Simon Jäckel", "PREMIUM");
+            List<OrderLine> lines = new ArrayList<>();
+            lines.add(new OrderLine("P-1", 10));
+            lines.add(new OrderLine("P-2", 10));
+            Order order = new Order("simonsOrder", customer, lines);
+            System.out.println(cs.processOrder(order));
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }
