@@ -1,0 +1,33 @@
+trigger:
+  branches:
+    include:
+      - sonarqube
+      - tasks-from-pr
+      - development
+  paths:
+    include:
+      - java-demo-project/*
+
+pr:
+  branches:
+    include:
+      - development
+  paths:
+    include:
+      - java-demo-project/*
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  AZURE_FUNCTION_URL: 'https://func-reviewcoach-d-fehce6fxfsfpdmh9.swedencentral-01.azurewebsites.net/api'
+  SONAR_PROJECT_KEY: 'ok-objektkultur-thesis-reviewcoach'
+  SONAR_PROJECT_NAME: 'ok-objektkultur/thesis/reviewcoach'
+  SONAR_URL: 'https://sonarqube.objektkultur.de'
+  SONAR_SERVICE_CONNECTION: 'SonarQube-ReviewCoach'
+
+extends:
+  template: ../sonar-analysis-template.yml
+  parameters:
+    buildTool: 'gradle'
+    projectDir: 'java-demo-project'
